@@ -3,6 +3,7 @@
 
 # make our folders and links
 mkdir -p \
+    /config/crontabs \
     /data
 
 if [[ ! -f /config/rsnapshot.conf ]]; then
@@ -20,6 +21,13 @@ if [[ ! -f /config/rsnapshot.conf ]]; then
     sed -i -E 's@^backup	/etc/		localhost/$@#backup	/etc/		localhost/@g' /config/rsnapshot.conf
     sed -i -E 's@^backup	/usr/local/	localhost/$@#backup	/usr/local/	localhost/@g' /config/rsnapshot.conf
 fi
+
+if [[ ! -f "/config/crontabs/root" ]]; then
+    echo "Creating user customizable crontab at /config/crontabs/root"
+    cp /defaults/crontabs/root /config/crontabs/root
+fi
+lsiown root:root /config/crontabs/root
+crontab -u root /config/crontabs/root
 
 # permissions
 lsiown -R abc:abc \

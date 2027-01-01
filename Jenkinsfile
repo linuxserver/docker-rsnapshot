@@ -27,7 +27,7 @@ pipeline {
     DEV_DOCKERHUB_IMAGE = 'lsiodev/rsnapshot'
     PR_DOCKERHUB_IMAGE = 'lspipepr/rsnapshot'
     DIST_IMAGE = 'alpine'
-    DIST_REPO = 'http://dl-cdn.alpinelinux.org/alpine/v3.21/main/'
+    DIST_REPO = 'http://dl-cdn.alpinelinux.org/alpine/v3.25/main/'
     DIST_REPO_PACKAGES = 'rsnapshot'
     MULTIARCH='true'
     CI='true'
